@@ -41,7 +41,7 @@ export default function CorpusQuery() {
     <div className="p-6 flex gap-6 max-w-7xl">
       {/* Main Query Area */}
       <div className="flex-1">
-        <h1 className="text-xl font-display font-semibold mb-6">Corpus Query</h1>
+        <h1 className="text-xl font-sans font-semibold mb-6">Corpus Query</h1>
 
         <form onSubmit={handleSubmit} className="mb-6">
           <div className="relative">
@@ -55,7 +55,7 @@ export default function CorpusQuery() {
             <button
               type="submit"
               disabled={!query.trim() || loading}
-              className="absolute right-3 bottom-3 p-1.5 rounded-md bg-mycroft-accent text-white disabled:opacity-30 hover:bg-mycroft-accent/90 transition-colors"
+              className="absolute right-3 bottom-3 p-1.5 rounded-md bg-brand text-white disabled:opacity-30 hover:bg-brand/90 transition-colors"
             >
               <Send className="w-4 h-4" />
             </button>
@@ -64,8 +64,8 @@ export default function CorpusQuery() {
 
         {loading && (
           <div className="card p-8 text-center">
-            <div className="w-6 h-6 border-2 border-mycroft-accent/30 border-t-mycroft-accent rounded-full animate-spin mx-auto mb-3" />
-            <p className="text-sm text-mycroft-muted font-mono">Searching corpus and generating response...</p>
+            <div className="w-6 h-6 border-2 border-brand/30 border-t-brand rounded-full animate-spin mx-auto mb-3" />
+            <p className="text-sm text-muted-foreground font-mono">Searching corpus and generating response...</p>
           </div>
         )}
 
@@ -75,14 +75,14 @@ export default function CorpusQuery() {
               {response.response_text}
             </div>
             {response.sources?.length > 0 && (
-              <div className="border-t border-mycroft-border pt-3 mt-3">
-                <h3 className="text-xs font-mono text-mycroft-muted uppercase tracking-wide mb-2">Sources</h3>
+              <div className="border-t border-border pt-3 mt-3">
+                <h3 className="text-xs font-mono text-muted-foreground uppercase tracking-wide mb-2">Sources</h3>
                 <div className="space-y-1">
                   {response.sources.map((s, i) => (
-                    <div key={i} className="text-xs font-mono text-mycroft-muted">
-                      <span className="text-mycroft-accent">[{i + 1}]</span>{' '}
+                    <div key={i} className="text-xs font-mono text-muted-foreground">
+                      <span className="text-brand">[{i + 1}]</span>{' '}
                       {s.episode_title}
-                      {s.published_at && <span className="ml-2 text-mycroft-muted/60">{s.published_at}</span>}
+                      {s.published_at && <span className="ml-2 text-muted-foreground/60">{s.published_at}</span>}
                     </div>
                   ))}
                 </div>
@@ -94,27 +94,27 @@ export default function CorpusQuery() {
 
       {/* History Sidebar */}
       <div className="w-72 flex-shrink-0">
-        <h2 className="text-xs font-mono text-mycroft-muted uppercase tracking-wide mb-3 flex items-center gap-2">
+        <h2 className="text-xs font-mono text-muted-foreground uppercase tracking-wide mb-3 flex items-center gap-2">
           <Clock className="w-3.5 h-3.5" />
           Query History
         </h2>
         {historyLoading ? (
-          <p className="text-xs text-mycroft-muted">Loading...</p>
+          <p className="text-xs text-muted-foreground">Loading...</p>
         ) : history.length === 0 ? (
-          <p className="text-xs text-mycroft-muted">No queries yet.</p>
+          <p className="text-xs text-muted-foreground">No queries yet.</p>
         ) : (
           <div className="space-y-1.5">
             {history.map(item => (
               <button
                 key={item.id}
-                className="w-full text-left p-2.5 rounded-md bg-mycroft-surface border border-mycroft-border hover:border-mycroft-accent/30 hover:bg-mycroft-surface-hover transition-colors"
+                className="w-full text-left p-2.5 rounded-md bg-card border border-border hover:border-brand/30 hover:bg-accent transition-colors"
                 onClick={() => loadHistoryItem(item)}
               >
                 <div className="flex items-start gap-2">
-                  <MessageSquare className="w-3 h-3 text-mycroft-muted mt-0.5 flex-shrink-0" />
+                  <MessageSquare className="w-3 h-3 text-muted-foreground mt-0.5 flex-shrink-0" />
                   <div>
                     <p className="text-xs line-clamp-2">{item.query_text}</p>
-                    <p className="text-[10px] text-mycroft-muted/60 font-mono mt-1">
+                    <p className="text-[10px] text-muted-foreground/60 font-mono mt-1">
                       {new Date(item.created_at).toLocaleDateString()}
                     </p>
                   </div>

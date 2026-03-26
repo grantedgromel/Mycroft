@@ -31,13 +31,13 @@ export default function Layout() {
   return (
     <div className="min-h-screen flex">
       {/* Sidebar */}
-      <aside className="w-56 bg-mycroft-surface border-r border-mycroft-border flex flex-col fixed h-full">
-        <div className="p-4 border-b border-mycroft-border">
+      <aside className="w-56 bg-card border-r border-border flex flex-col fixed h-full">
+        <div className="p-4 border-b border-border">
           <div className="flex items-center gap-2">
-            <Radio className="w-5 h-5 text-mycroft-accent" />
-            <h1 className="font-display font-bold text-lg tracking-tight">MYCROFT</h1>
+            <Radio className="w-5 h-5 text-brand" />
+            <h1 className="font-sans font-bold text-lg tracking-tight">MYCROFT</h1>
           </div>
-          <p className="text-[10px] font-mono text-mycroft-muted mt-1 uppercase tracking-widest">
+          <p className="text-[10px] font-mono text-muted-foreground mt-1 uppercase tracking-widest">
             Podcast Intelligence
           </p>
         </div>
@@ -51,8 +51,8 @@ export default function Layout() {
               className={({ isActive }) =>
                 `flex items-center gap-3 px-4 py-2.5 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'text-mycroft-accent bg-mycroft-accent/5 border-r-2 border-mycroft-accent'
-                    : 'text-mycroft-muted hover:text-mycroft-text hover:bg-mycroft-surface-hover'
+                    ? 'text-brand bg-brand/5 border-r-2 border-brand'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-accent'
                 }`
               }
             >
@@ -63,26 +63,26 @@ export default function Layout() {
         </nav>
 
         {/* Pipeline status bar */}
-        <div className="p-3 border-t border-mycroft-border">
+        <div className="p-3 border-t border-border">
           <div className="flex items-center justify-between text-[11px] font-mono">
-            <span className="text-mycroft-muted">Pipeline</span>
+            <span className="text-muted-foreground">Pipeline</span>
             {activeCount > 0 ? (
-              <span className="text-mycroft-warning flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-mycroft-warning animate-pulse" />
+              <span className="text-warning flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-warning animate-pulse" />
                 {activeCount} active
               </span>
             ) : (
-              <span className="text-mycroft-success flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-mycroft-success" />
+              <span className="text-success flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-success" />
                 Idle
               </span>
             )}
           </div>
           {pipelineStatus && (
-            <div className="mt-1.5 text-[10px] font-mono text-mycroft-muted">
+            <div className="mt-1.5 text-[10px] font-mono text-muted-foreground">
               {pipelineStatus.episodes_complete} processed
               {pipelineStatus.episodes_failed > 0 && (
-                <span className="text-mycroft-danger ml-2">
+                <span className="text-destructive ml-2">
                   {pipelineStatus.episodes_failed} failed
                 </span>
               )}

@@ -34,22 +34,22 @@ export default function PipelineMonitor() {
     setTimeout(load, 2000)
   }
 
-  if (loading) return <div className="p-6 text-mycroft-muted font-mono text-sm">Loading...</div>
-  if (!status) return <div className="p-6 text-mycroft-muted font-mono text-sm">Unable to fetch pipeline status.</div>
+  if (loading) return <div className="p-6 text-muted-foreground font-mono text-sm">Loading...</div>
+  if (!status) return <div className="p-6 text-muted-foreground font-mono text-sm">Unable to fetch pipeline status.</div>
 
   const stages = [
-    { label: 'Discovered', count: status.episodes_discovered, color: 'text-mycroft-muted', icon: Clock },
-    { label: 'Downloading', count: status.episodes_downloading, color: 'text-mycroft-accent', icon: Activity },
-    { label: 'Transcribing', count: status.episodes_transcribing, color: 'text-mycroft-warning', icon: Activity },
-    { label: 'Analyzing', count: status.episodes_analyzing, color: 'text-mycroft-warning', icon: Activity },
-    { label: 'Complete', count: status.episodes_complete, color: 'text-mycroft-success', icon: CheckCircle },
-    { label: 'Failed', count: status.episodes_failed, color: 'text-mycroft-danger', icon: AlertTriangle },
+    { label: 'Discovered', count: status.episodes_discovered, color: 'text-muted-foreground', icon: Clock },
+    { label: 'Downloading', count: status.episodes_downloading, color: 'text-brand', icon: Activity },
+    { label: 'Transcribing', count: status.episodes_transcribing, color: 'text-warning', icon: Activity },
+    { label: 'Analyzing', count: status.episodes_analyzing, color: 'text-warning', icon: Activity },
+    { label: 'Complete', count: status.episodes_complete, color: 'text-success', icon: CheckCircle },
+    { label: 'Failed', count: status.episodes_failed, color: 'text-destructive', icon: AlertTriangle },
   ]
 
   return (
     <div className="p-6 max-w-5xl">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-xl font-display font-semibold">Pipeline Monitor</h1>
+        <h1 className="text-xl font-sans font-semibold">Pipeline Monitor</h1>
         <button className="btn-primary flex items-center gap-1.5" onClick={handleTrigger} disabled={triggering}>
           <Play className={`w-3.5 h-3.5 ${triggering ? 'animate-pulse' : ''}`} />
           {triggering ? 'Triggering...' : 'Run Pipeline'}
@@ -62,7 +62,7 @@ export default function PipelineMonitor() {
           <div key={label} className="card p-4 text-center">
             <Icon className={`w-5 h-5 mx-auto mb-2 ${color}`} />
             <div className={`text-2xl font-mono font-bold ${color}`}>{count}</div>
-            <div className="text-[10px] font-mono text-mycroft-muted uppercase tracking-wide mt-1">{label}</div>
+            <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-wide mt-1">{label}</div>
           </div>
         ))}
       </div>
@@ -70,10 +70,10 @@ export default function PipelineMonitor() {
       {/* Last Successful Run */}
       {status.last_successful_run && (
         <div className="card p-3 mb-4 flex items-center gap-2">
-          <CheckCircle className="w-4 h-4 text-mycroft-success" />
-          <span className="text-xs font-mono text-mycroft-muted">
+          <CheckCircle className="w-4 h-4 text-success" />
+          <span className="text-xs font-mono text-muted-foreground">
             Last successful run:{' '}
-            <span className="text-mycroft-text">
+            <span className="text-foreground">
               {new Date(status.last_successful_run).toLocaleString()}
             </span>
           </span>
@@ -83,18 +83,18 @@ export default function PipelineMonitor() {
       {/* Failures */}
       {status.failures?.length > 0 && (
         <div>
-          <h2 className="text-xs font-mono text-mycroft-muted uppercase tracking-wide mb-3 flex items-center gap-2">
-            <AlertTriangle className="w-3.5 h-3.5 text-mycroft-danger" />
+          <h2 className="text-xs font-mono text-muted-foreground uppercase tracking-wide mb-3 flex items-center gap-2">
+            <AlertTriangle className="w-3.5 h-3.5 text-destructive" />
             Recent Failures ({status.failures.length})
           </h2>
           <div className="space-y-2">
             {status.failures.map((f, i) => (
-              <div key={i} className="card p-3 border-mycroft-danger/20">
+              <div key={i} className="card p-3 border-destructive/20">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm font-medium">{f.title}</p>
                     {f.error && (
-                      <p className="text-xs text-mycroft-danger font-mono mt-1 line-clamp-2">{f.error}</p>
+                      <p className="text-xs text-destructive font-mono mt-1 line-clamp-2">{f.error}</p>
                     )}
                   </div>
                   <button

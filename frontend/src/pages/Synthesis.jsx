@@ -68,7 +68,7 @@ export default function Synthesis() {
   return (
     <div className="p-6 max-w-4xl">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-xl font-display font-semibold">Weekly Synthesis</h1>
+        <h1 className="text-xl font-sans font-semibold">Weekly Synthesis</h1>
         <div className="flex gap-2">
           <button
             className="btn-secondary text-sm"
@@ -87,19 +87,19 @@ export default function Synthesis() {
 
       {error && !weekly && !showCustom && (
         <div className="card p-8 text-center">
-          <FileText className="w-8 h-8 text-mycroft-muted mx-auto mb-3" />
-          <p className="text-sm text-mycroft-muted">{error}</p>
-          <p className="text-xs text-mycroft-muted/60 mt-1">Click Generate to create this week's briefing.</p>
+          <FileText className="w-8 h-8 text-muted-foreground mx-auto mb-3" />
+          <p className="text-sm text-muted-foreground">{error}</p>
+          <p className="text-xs text-muted-foreground/60 mt-1">Click Generate to create this week's briefing.</p>
         </div>
       )}
 
       {/* Weekly Briefing */}
       {!showCustom && weekly && (
         <div className="card p-6">
-          <div className="flex items-center gap-3 mb-4 pb-3 border-b border-mycroft-border">
+          <div className="flex items-center gap-3 mb-4 pb-3 border-b border-border">
             <div>
               <h2 className="text-sm font-medium">Weekly Intelligence Briefing</h2>
-              <p className="text-xs font-mono text-mycroft-muted mt-0.5">
+              <p className="text-xs font-mono text-muted-foreground mt-0.5">
                 {formatDate(weekly.week_start)} · {weekly.episode_count} episodes analyzed
               </p>
             </div>
@@ -115,7 +115,7 @@ export default function Synthesis() {
         <div>
           <div className="card p-4 mb-4">
             <div className="flex items-center justify-between mb-3">
-              <p className="text-xs font-mono text-mycroft-muted uppercase tracking-wide">
+              <p className="text-xs font-mono text-muted-foreground uppercase tracking-wide">
                 Select episodes ({selectedIds.size} selected)
               </p>
               <button
@@ -128,16 +128,16 @@ export default function Synthesis() {
             </div>
             <div className="space-y-1 max-h-64 overflow-y-auto">
               {episodes.map(ep => (
-                <label key={ep.id} className="flex items-center gap-3 p-2 rounded hover:bg-mycroft-surface-hover cursor-pointer">
+                <label key={ep.id} className="flex items-center gap-3 p-2 rounded hover:bg-accent cursor-pointer">
                   <div className={`w-4 h-4 rounded border flex items-center justify-center ${
-                    selectedIds.has(ep.id) ? 'bg-mycroft-accent border-mycroft-accent' : 'border-mycroft-border'
+                    selectedIds.has(ep.id) ? 'bg-brand border-brand' : 'border-border'
                   }`}>
                     {selectedIds.has(ep.id) && <Check className="w-3 h-3 text-white" />}
                   </div>
                   <input type="checkbox" className="hidden" checked={selectedIds.has(ep.id)} onChange={() => toggleEpisode(ep.id)} />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm truncate">{ep.title}</p>
-                    <p className="text-[11px] text-mycroft-muted font-mono">{ep.podcast_title}</p>
+                    <p className="text-[11px] text-muted-foreground font-mono">{ep.podcast_title}</p>
                   </div>
                 </label>
               ))}

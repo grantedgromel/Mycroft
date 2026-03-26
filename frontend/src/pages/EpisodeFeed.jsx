@@ -46,10 +46,10 @@ export default function EpisodeFeed() {
   return (
     <div className="p-6 max-w-5xl">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-xl font-display font-semibold">Episode Feed</h1>
+        <h1 className="text-xl font-sans font-semibold">Episode Feed</h1>
         <div className="flex items-center gap-2">
           <div className="relative">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-mycroft-muted" />
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <input
               className="input pl-9 w-64"
               placeholder="Search episodes..."
@@ -96,11 +96,11 @@ export default function EpisodeFeed() {
       )}
 
       {loading ? (
-        <div className="text-mycroft-muted text-sm font-mono py-12 text-center">Loading...</div>
+        <div className="text-muted-foreground text-sm font-mono py-12 text-center">Loading...</div>
       ) : episodes.length === 0 ? (
         <div className="card p-12 text-center">
-          <p className="text-mycroft-muted text-sm">No episodes found.</p>
-          <p className="text-mycroft-muted/60 text-xs mt-1">Subscribe to podcasts in the Feeds tab to get started.</p>
+          <p className="text-muted-foreground text-sm">No episodes found.</p>
+          <p className="text-muted-foreground/60 text-xs mt-1">Subscribe to podcasts in the Feeds tab to get started.</p>
         </div>
       ) : (
         <>
@@ -110,17 +110,17 @@ export default function EpisodeFeed() {
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-[11px] font-mono text-mycroft-accent uppercase tracking-wide">
+                      <span className="text-[11px] font-mono text-brand uppercase tracking-wide">
                         {ep.podcast_title}
                       </span>
-                      <span className="text-mycroft-border">|</span>
-                      <span className="text-[11px] font-mono text-mycroft-muted">
+                      <span className="text-muted-foreground/30">|</span>
+                      <span className="text-[11px] font-mono text-muted-foreground">
                         {formatDate(ep.published_at)}
                       </span>
                       {ep.duration_sec && (
                         <>
-                          <span className="text-mycroft-border">|</span>
-                          <span className="text-[11px] font-mono text-mycroft-muted flex items-center gap-1">
+                          <span className="text-muted-foreground/30">|</span>
+                          <span className="text-[11px] font-mono text-muted-foreground flex items-center gap-1">
                             <Clock className="w-3 h-3" />
                             {formatDuration(ep.duration_sec)}
                           </span>
@@ -129,7 +129,7 @@ export default function EpisodeFeed() {
                     </div>
                     <h3 className="text-sm font-medium truncate">{ep.title}</h3>
                     {ep.excerpt && (
-                      <p className="text-xs text-mycroft-muted mt-1.5 line-clamp-2">{ep.excerpt}</p>
+                      <p className="text-xs text-muted-foreground mt-1.5 line-clamp-2">{ep.excerpt}</p>
                     )}
                     {ep.topics?.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mt-2">
@@ -151,7 +151,7 @@ export default function EpisodeFeed() {
           </div>
 
           {/* Pagination */}
-          <div className="flex items-center justify-between mt-4 text-xs font-mono text-mycroft-muted">
+          <div className="flex items-center justify-between mt-4 text-xs font-mono text-muted-foreground">
             <span>{total} episodes</span>
             <div className="flex gap-2">
               <button
@@ -178,12 +178,12 @@ export default function EpisodeFeed() {
 
 function StatusBadge({ status }) {
   const styles = {
-    complete: 'bg-mycroft-success/10 text-mycroft-success border-mycroft-success/20',
-    failed: 'bg-mycroft-danger/10 text-mycroft-danger border-mycroft-danger/20',
-    analyzing: 'bg-mycroft-warning/10 text-mycroft-warning border-mycroft-warning/20',
-    transcribing: 'bg-mycroft-warning/10 text-mycroft-warning border-mycroft-warning/20',
-    downloading: 'bg-mycroft-accent/10 text-mycroft-accent border-mycroft-accent/20',
-    discovered: 'bg-mycroft-border text-mycroft-muted border-mycroft-border',
+    complete: 'bg-success/10 text-success border-success/20',
+    failed: 'bg-destructive/10 text-destructive border-destructive/20',
+    analyzing: 'bg-warning/10 text-warning border-warning/20',
+    transcribing: 'bg-warning/10 text-warning border-warning/20',
+    downloading: 'bg-brand/10 text-brand border-brand/20',
+    discovered: 'bg-muted text-muted-foreground border-border',
   }
   return (
     <span className={`inline-flex items-center px-2 py-0.5 text-[10px] font-mono rounded border ${styles[status] || styles.discovered}`}>

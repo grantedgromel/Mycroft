@@ -28,8 +28,8 @@ export default function EpisodeView() {
     }
   }
 
-  if (loading) return <div className="p-6 text-mycroft-muted font-mono text-sm">Loading...</div>
-  if (!episode) return <div className="p-6 text-mycroft-muted font-mono text-sm">Episode not found.</div>
+  if (loading) return <div className="p-6 text-muted-foreground font-mono text-sm">Loading...</div>
+  if (!episode) return <div className="p-6 text-muted-foreground font-mono text-sm">Episode not found.</div>
 
   const formatDate = d => d ? new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : ''
   const formatDuration = sec => {
@@ -40,17 +40,17 @@ export default function EpisodeView() {
 
   return (
     <div className="p-6 max-w-4xl">
-      <Link to="/" className="inline-flex items-center gap-1 text-xs text-mycroft-muted hover:text-mycroft-text mb-4">
+      <Link to="/" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground mb-4">
         <ArrowLeft className="w-3 h-3" /> Back to feed
       </Link>
 
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
-          <p className="text-[11px] font-mono text-mycroft-accent uppercase tracking-wide mb-1">
+          <p className="text-[11px] font-mono text-brand uppercase tracking-wide mb-1">
             {episode.podcast_title}
           </p>
-          <h1 className="text-xl font-display font-semibold">{episode.title}</h1>
-          <div className="flex items-center gap-3 mt-2 text-xs font-mono text-mycroft-muted">
+          <h1 className="text-xl font-sans font-semibold">{episode.title}</h1>
+          <div className="flex items-center gap-3 mt-2 text-xs font-mono text-muted-foreground">
             <span>{formatDate(episode.published_at)}</span>
             {episode.duration_sec && (
               <span className="flex items-center gap-1">
@@ -59,13 +59,13 @@ export default function EpisodeView() {
               </span>
             )}
             <span className={`px-2 py-0.5 rounded text-[10px] border ${
-              episode.status === 'complete' ? 'bg-mycroft-success/10 text-mycroft-success border-mycroft-success/20' :
-              episode.status === 'failed' ? 'bg-mycroft-danger/10 text-mycroft-danger border-mycroft-danger/20' :
-              'bg-mycroft-border text-mycroft-muted border-mycroft-border'
+              episode.status === 'complete' ? 'bg-success/10 text-success border-success/20' :
+              episode.status === 'failed' ? 'bg-destructive/10 text-destructive border-destructive/20' :
+              'bg-muted text-muted-foreground border-border'
             }`}>{episode.status}</span>
           </div>
           {episode.error_message && (
-            <p className="mt-2 text-xs text-mycroft-danger font-mono">{episode.error_message}</p>
+            <p className="mt-2 text-xs text-destructive font-mono">{episode.error_message}</p>
           )}
         </div>
         <button onClick={handleReanalyze} disabled={reanalyzing} className="btn-secondary flex items-center gap-1.5">
@@ -84,8 +84,8 @@ export default function EpisodeView() {
       {/* Summary */}
       {episode.summary_text && (
         <div className="card p-5 mb-4">
-          <h2 className="text-xs font-mono text-mycroft-muted uppercase tracking-wide mb-3">Summary</h2>
-          <div className="text-sm leading-relaxed whitespace-pre-wrap prose-headings:font-bold prose-headings:text-mycroft-text">
+          <h2 className="text-xs font-mono text-muted-foreground uppercase tracking-wide mb-3">Summary</h2>
+          <div className="text-sm leading-relaxed whitespace-pre-wrap prose-headings:font-bold prose-headings:text-foreground">
             {episode.summary_text}
           </div>
         </div>
@@ -94,11 +94,11 @@ export default function EpisodeView() {
       {/* Key Claims */}
       {episode.key_claims?.length > 0 && (
         <div className="card p-5 mb-4">
-          <h2 className="text-xs font-mono text-mycroft-muted uppercase tracking-wide mb-3">Key Claims</h2>
+          <h2 className="text-xs font-mono text-muted-foreground uppercase tracking-wide mb-3">Key Claims</h2>
           <div className="space-y-2">
             {episode.key_claims.map((claim, i) => (
-              <div key={i} className="flex items-start gap-3 py-2 border-b border-mycroft-border last:border-0">
-                <span className="text-[10px] font-mono text-mycroft-muted mt-0.5 w-6 flex-shrink-0">
+              <div key={i} className="flex items-start gap-3 py-2 border-b border-border last:border-0">
+                <span className="text-[10px] font-mono text-muted-foreground mt-0.5 w-6 flex-shrink-0">
                   {Math.round((claim.confidence || 0) * 100)}%
                 </span>
                 <div>
@@ -120,14 +120,14 @@ export default function EpisodeView() {
       {/* Speakers */}
       {episode.speakers?.length > 0 && (
         <div className="card p-5 mb-4">
-          <h2 className="text-xs font-mono text-mycroft-muted uppercase tracking-wide mb-3">Speakers</h2>
+          <h2 className="text-xs font-mono text-muted-foreground uppercase tracking-wide mb-3">Speakers</h2>
           <div className="grid grid-cols-2 gap-2">
             {episode.speakers.map((s, i) => (
               <div key={i} className="flex items-center gap-2 text-sm">
-                <span className="w-2 h-2 rounded-full bg-mycroft-accent" />
+                <span className="w-2 h-2 rounded-full bg-brand" />
                 <span className="font-medium">{s.name}</span>
-                {s.role && <span className="text-mycroft-muted text-xs">— {s.role}</span>}
-                {s.affiliation && <span className="text-mycroft-muted text-xs">({s.affiliation})</span>}
+                {s.role && <span className="text-muted-foreground text-xs">— {s.role}</span>}
+                {s.affiliation && <span className="text-muted-foreground text-xs">({s.affiliation})</span>}
               </div>
             ))}
           </div>
@@ -138,14 +138,14 @@ export default function EpisodeView() {
       {episode.transcript_text && (
         <div className="card p-5">
           <button
-            className="flex items-center gap-2 text-xs font-mono text-mycroft-muted uppercase tracking-wide"
+            className="flex items-center gap-2 text-xs font-mono text-muted-foreground uppercase tracking-wide"
             onClick={() => setShowTranscript(!showTranscript)}
           >
             Full Transcript
             <ChevronIcon open={showTranscript} />
           </button>
           {showTranscript && (
-            <div className="mt-3 text-xs font-mono text-mycroft-muted leading-relaxed max-h-96 overflow-y-auto whitespace-pre-wrap">
+            <div className="mt-3 text-xs font-mono text-muted-foreground leading-relaxed max-h-96 overflow-y-auto whitespace-pre-wrap">
               {episode.transcript_text}
             </div>
           )}

@@ -67,7 +67,7 @@ export default function FeedManager() {
   return (
     <div className="p-6 max-w-5xl">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-xl font-display font-semibold">Feed Manager</h1>
+        <h1 className="text-xl font-sans font-semibold">Feed Manager</h1>
         <button className="btn-primary flex items-center gap-1.5" onClick={() => setShowAdd(!showAdd)}>
           {showAdd ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
           {showAdd ? 'Close' : 'Add Podcast'}
@@ -79,7 +79,7 @@ export default function FeedManager() {
         <div className="card p-4 mb-6">
           <div className="flex gap-2 mb-3">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-mycroft-muted" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input
                 className="input pl-9"
                 placeholder="Search podcasts on ListenNotes..."
@@ -95,13 +95,13 @@ export default function FeedManager() {
           {searchResults.length > 0 && (
             <div className="space-y-2 max-h-80 overflow-y-auto">
               {searchResults.map(r => (
-                <div key={r.id} className="flex items-center gap-3 p-3 bg-mycroft-bg rounded-md">
+                <div key={r.id} className="flex items-center gap-3 p-3 bg-background rounded-md">
                   {r.image_url && (
                     <img src={r.image_url} alt="" className="w-10 h-10 rounded object-cover flex-shrink-0" />
                   )}
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium truncate">{r.title}</p>
-                    <p className="text-xs text-mycroft-muted truncate">{r.publisher} · {r.total_episodes} episodes</p>
+                    <p className="text-xs text-muted-foreground truncate">{r.publisher} · {r.total_episodes} episodes</p>
                   </div>
                   <button className="btn-primary text-xs" onClick={() => handleSubscribe(r)}>Subscribe</button>
                 </div>
@@ -113,11 +113,11 @@ export default function FeedManager() {
 
       {/* Podcast List */}
       {loading ? (
-        <div className="text-mycroft-muted text-sm font-mono py-12 text-center">Loading...</div>
+        <div className="text-muted-foreground text-sm font-mono py-12 text-center">Loading...</div>
       ) : podcasts.length === 0 ? (
         <div className="card p-12 text-center">
-          <p className="text-mycroft-muted text-sm">No podcasts subscribed.</p>
-          <p className="text-mycroft-muted/60 text-xs mt-1">Click "Add Podcast" to search and subscribe.</p>
+          <p className="text-muted-foreground text-sm">No podcasts subscribed.</p>
+          <p className="text-muted-foreground/60 text-xs mt-1">Click "Add Podcast" to search and subscribe.</p>
         </div>
       ) : (
         <div className="space-y-2">
@@ -132,7 +132,7 @@ export default function FeedManager() {
                     <h3 className="text-sm font-medium truncate">{p.title}</h3>
                     {!p.active && <span className="tag-muted">paused</span>}
                   </div>
-                  <p className="text-xs text-mycroft-muted">{p.publisher} · {p.episode_count} episodes</p>
+                  <p className="text-xs text-muted-foreground">{p.publisher} · {p.episode_count} episodes</p>
 
                   {/* Tags */}
                   <div className="flex items-center gap-1.5 mt-1.5">
@@ -151,7 +151,7 @@ export default function FeedManager() {
                       <>
                         {p.category?.map(c => <span key={c} className="tag">{c}</span>)}
                         <button
-                          className="text-[10px] text-mycroft-muted hover:text-mycroft-text"
+                          className="text-[10px] text-muted-foreground hover:text-foreground"
                           onClick={() => setEditTags(et => ({ ...et, [p.id]: (p.category || []).join(', ') }))}
                         >
                           {p.category?.length ? 'edit tags' : '+ add tags'}
@@ -165,7 +165,7 @@ export default function FeedManager() {
                   <button className="btn-ghost" onClick={() => handleToggle(p)} title={p.active ? 'Pause' : 'Resume'}>
                     {p.active ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                   </button>
-                  <button className="btn-ghost text-mycroft-danger hover:text-mycroft-danger" onClick={() => handleDelete(p)} title="Unsubscribe">
+                  <button className="btn-ghost text-destructive hover:text-destructive" onClick={() => handleDelete(p)} title="Unsubscribe">
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
