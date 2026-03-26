@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #1e1e2e #0a0a0f;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0f;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1e1e2e;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2e2e3e;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-mycroft-surface border border-mycroft-border rounded-lg;
+  }
+
+  .card-hover {
+    @apply card hover:border-mycroft-accent/30 hover:bg-mycroft-surface-hover transition-colors duration-150 cursor-pointer;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-mycroft-accent text-white text-sm font-medium rounded-md hover:bg-mycroft-accent/90 transition-colors;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-mycroft-surface border border-mycroft-border text-mycroft-text text-sm font-medium rounded-md hover:bg-mycroft-surface-hover transition-colors;
+  }
+
+  .btn-ghost {
+    @apply px-3 py-1.5 text-mycroft-muted text-sm hover:text-mycroft-text hover:bg-mycroft-surface-hover rounded-md transition-colors;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 bg-mycroft-bg border border-mycroft-border rounded-md text-mycroft-text text-sm placeholder-mycroft-muted focus:outline-none focus:border-mycroft-accent/50 focus:ring-1 focus:ring-mycroft-accent/20 transition-colors;
+  }
+
+  .tag {
+    @apply inline-flex items-center px-2 py-0.5 text-xs font-mono rounded bg-mycroft-accent/10 text-mycroft-accent border border-mycroft-accent/20;
+  }
+
+  .tag-muted {
+    @apply inline-flex items-center px-2 py-0.5 text-xs font-mono rounded bg-mycroft-border text-mycroft-muted;
+  }
+
+  .velocity-accelerating {
+    @apply text-mycroft-success;
+  }
+
+  .velocity-emerging {
+    @apply text-mycroft-warning;
+  }
+
+  .velocity-stable {
+    @apply text-mycroft-muted;
+  }
+
+  .velocity-dormant {
+    @apply text-mycroft-muted/50;
+  }
+}
